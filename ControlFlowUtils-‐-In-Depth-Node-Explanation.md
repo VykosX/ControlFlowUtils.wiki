@@ -256,6 +256,7 @@ The following operations are available, with their respective required and optio
 ⸨ Input: String/List = Expression to process, Aux1:String = Substring to search for. ⸩
 
 • ENDS_WITH: Tests if a given String or List ends with the specified substring. The result of the operation will be returned in Result and Output will be unchanged. Start_From_End will reverse the list or string prior to checking. For Lists only the first or last element will be checked depending on Start_From_End.
+
 ⸨ Input:String/List = Expression to process, Aux1:String = Substring to search for. ⸩
 
 • EXTRACT_BETWEEN: Returns a List of extracted substrings found within a source String or List that match a given pattern. You can use this operation to extract values within delimiters of your choice. E.g. "This %is$ a %test$!" will return a List containing ["is","test"]. The delimiters to check for may be the same or different. Output will be the List of substrings found or an empty list if there were no matches. Result will be the number of tokens extracted.
@@ -291,6 +292,7 @@ The following operations are available, with their respective required and optio
 ⸨ Input:String/List = Expression to evaluate. ⸩
 
 • LOWERCASE: Converts an expression to lowercase. For lists, all elements will be converted. Result will be True if the operation succeed, False otherwise. Output is a converted expression.
+
 ⸨ Input:String/List = Expression to evaluate. ⸩
 
 • PROPERCASE: Converts an expression to Propercase (the first letter of each sentence will be capitalized). For lists, all elements will be converted. Result will be True if the operation succeed, False otherwise. Output is a converted expression.
