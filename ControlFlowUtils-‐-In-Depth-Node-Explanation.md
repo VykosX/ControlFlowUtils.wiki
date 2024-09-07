@@ -345,7 +345,7 @@ The following operations are available, with their respective required and optio
 
 ⸨ Input:String/List = Expression to evaluate. ⸩
 
-## Image Resolution Adjust
+## Image_Resolution_Adjust
 
 ![Image Resolution Adjust](https://github.com/user-attachments/assets/5146d228-3e44-44e2-9cfb-f0e78d84efc1)
 
