@@ -135,7 +135,7 @@ You can specify the length of time to wait in seconds by changing the value of D
 
 This node's implementation of a delay is useful but very naive. It simply instructs the process to be suspended for however long you specify. For a more robust implementation that actually uses a timer and polls it periodically, while still allowing you to cancel out of the waiting period and even has a nifty little screensaver, look no further than the Jovimetrix's [JOV Delay] custom node.
 
-## Unload Models:
+## Unload Models
 
 ![Unload Models](https://github.com/user-attachments/assets/e7db07cb-2b63-4300-adc1-ad1e6e1f1334)
 
