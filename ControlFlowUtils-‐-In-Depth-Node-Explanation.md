@@ -8,10 +8,10 @@
 
 Begins a Cycle, a kind of Loop that gets iterated each time a prompt is executed. You can use Cycles to send information forwards into subsequent prompts, allowing for workflows that process data in an iterative manner.
 
-Connect the CYCLE Output of this node to a [Cycle Continue](#<Cycle Continue>)'s CYCLE Input to begin the loop.
+Connect the CYCLE Output of this node to a [Cycle Continue](#Cycle_Continue)'s CYCLE Input to begin the loop.
 
 The first iteration of the loop is called a 'DRY RUN' and Data, Aux_Data and Index will all be set to None. Additionally the "Reset?" output will
-return True so you can test this with an [IF Selector](#IF Selector) node to determine whether you are in the first execution of the loop. You can also trigger a manual reset to the fist 'DRY RUN' iteration by toggling the Manual_Reset Input. Use the 'DRY RUN' to reset any variables or the state of your
+return True so you can test this with an [IF Selector](#IF_Condition_Selector) node to determine whether you are in the first execution of the loop. You can also trigger a manual reset to the fist 'DRY RUN' iteration by toggling the Manual_Reset Input. Use the 'DRY RUN' to reset any variables or the state of your
 workflow whenever a fresh Cycle has started.
 
 Set your Start, End and Step parameters to the values you would like to iterate from, to and by, respectively. If you'd like the loop to return
@@ -21,22 +21,22 @@ Here is what a minimum Cycle looks like. Replace the Null Output with any data o
 
 ![Minimum Cycle](https://github.com/user-attachments/assets/13702715-2bc0-4c8d-bf82-eba641ebb744)
 
-## Cycle Continue
+## Cycle_Continue
 
 ![Cycle Continue](https://github.com/user-attachments/assets/6b9e8c4a-7f83-4e15-a785-d758ef37fa31)
 
 Continues a Cycle, a kind of Loop that gets iterated each time a prompt is executed. You can use Cycles to send information forwards into subsequent
 prompts, allowing for workflows that process data in an iterative manner.
 
-Connect the Data and Aux_Data outputs of this node to a [Cycle End](#Cycle End)'s Data and Aux_Data inputs to continue the loop, ideally after processing them.
+Connect the Data and Aux_Data outputs of this node to a [Cycle End](#Cycle_End)'s Data and Aux_Data inputs to continue the loop, ideally after processing them.
 
 The Index output specifies the current value of the loop counter before Step is applied.
 
 You can connect any outputs to this node's Data or Aux_Data inputs to propagate that data into subsequent prompt executions. This allows you to process data iteratively by queuing multiple prompts at a time or even setting the execution to Instant which will queue up prompts automatically.
 
-Execution can then be interrupted via the [HaltExecution](#Halt Execution) node on demand once your Cycle has finished or for any other reason you may have.
+Execution can then be interrupted via the [Halt Execution](#Halt_Execution) node on demand once your Cycle has finished or for any other reason you may have.
 
-## Cycle End
+## Cycle_End
 
 ![Cycle End](https://github.com/user-attachments/assets/ee961a96-8080-42c0-a04a-668ee703dc17)
 
@@ -50,7 +50,7 @@ The Index output specifies the current value of the loop counter after Step is a
 or surpassed the value specified by End.
 
 
-## If (Condition Selector)
+## If_(Condition_Selector)
 
 ![If Selector](https://github.com/user-attachments/assets/8f993b03-aa9e-41e6-89a5-b9d9d8e5d692) ![If Selector Expanded](https://github.com/user-attachments/assets/f5d64f84-726e-40fd-b0b1-91841eb9a8aa)
 
@@ -64,7 +64,7 @@ If Require_Inputs is enabled, then you must specify the TRUE_IN and FALSE_IN inp
 
 If Condition is set to CUSTOM, you may further specify a custom expression which will be evaluated. Within this expression you may use the variables A and B to refer to those respective inputs as well as any named global variables from [Memory Storage] nodes. Most valid Python expressions, types and built-in functions are supported in the custom expression. For a full list of supported operations please consult the file _'Helper.py'_ included in this node pack.
 
-## UniversalSwitch
+## Universal_Switch
 
 ![Universal Switch](https://github.com/user-attachments/assets/8cce05a1-4c48-423f-85c9-67c49416963a) 
 ![Universal Switch Expanded](https://github.com/user-attachments/assets/23f21a6a-90e1-4d77-ae9a-0459f79be79d)
@@ -99,15 +99,15 @@ the Input chosen by Selection_In will be sent to ALL Outputs simultaneously. A S
 
 This node allows you to set and cache values across multiple executions of your workflow so that you can have persistent data to be manipulated on demand.
 
-To use this node, you must give your variable a UNIQUE and CASE SENSITIVE name by which your data will be referred to elsewhere. This Data may then be accessed in any other nodes from this pack that support the FORMULA output such as the [Data Monitor] and inside Custom Expressions of the [IF Selector] node. Refer to the documentation of those nodes to learn how to access Memory Storages within them.
+To use this node, you must give your variable a UNIQUE and CASE SENSITIVE name by which your data will be referred to elsewhere. This Data may then be accessed in any other nodes from this pack that support the FORMULA output such as the [Data Monitor](#Data_Monitor) and inside Custom Expressions of the [IF Selector](#IF_Condition_Selector) node. Refer to the documentation of those nodes to learn how to access Memory Storages within them.
 
 The Input of this node will set the value of the Memory Storage and additionally forward it as a Passthrough to the node of your choice via its singular Output. If Input is missing, the Node will emit the value associated with the Memory Storage specified by Name.
 
-If Reset is set to true, the Memory Storage associated with this node will be cleared instead. The Output of this node will be NULL regardless of Passthrough. Convert this widget into an input to be able to reset the Memory Storage programatically based on certain conditions.
+If Reset is set to true, the Memory Storage associated with this node will be cleared instead. The Output of this node will be NULL regardless of Passthrough. Convert this widget into an input to be able to reset the Memory Storage programmatically based on certain conditions.
 
-If AcceptNulls is enabled, you will be able to manually clear the Storage by sending a None type value through Input such as one obtained from the [Null Output] node in this pack. If AcceptNulls is disabled, any None type values will be ignored, allowing you to ensure the memory is set only to valid values. This can be useful, for instance, when connecting a [Memory Storage] node to a [Universal Switch] node as it will ignore any invalid outputs that were not selected and retain its previous value instead.
+If AcceptNulls is enabled, you will be able to manually clear the Storage by sending a None type value through Input such as one obtained from the [Null Output](#Null_Output) node in this pack. If AcceptNulls is disabled, any None type values will be ignored, allowing you to ensure the memory is set only to valid values. This can be useful, for instance, when connecting a [Memory Storage](#Memory_Storage] node to a [Universal Switch](#Universal_Switch) node as it will ignore any invalid outputs that were not selected and retain its previous value instead.
 
-## Halt Execution
+## Halt_Execution
 
 ![Halt Execution](https://github.com/user-attachments/assets/abcc6baf-3043-4514-b6df-e325aa8907d5)
 
@@ -115,7 +115,7 @@ Allows you to end the current prompt execution on demand or depending on a given
 
 In order for this node to execute, it must be placed in the middle of an operation, so use the Input and Output channels as a Passthrough for any data you may wish to interrupt from being forwarded. To ensure this node runs at a specific and more predictable order, you may also connect the Output of any node of your choice to the Run_After Input of this node. This node should execute only after the previous node is done executing (lazy execution notwithstanding).
 
-You may convert this node's Disable widget to an Input to make it a Condition that you can trigger with an [IF Selector] Node. If Disable is set to False, the current prompt will be halted prematurely when this node is executed.
+You may convert this node's Disable widget to an Input to make it a Condition that you can trigger with an [IF Selector](#IF_Condition_Selector) Node. If Disable is set to False, the current prompt will be halted prematurely when this node is executed.
 
 Method will determine how the execution will be affected. Cancel Prompt will immediately interrupt execution everywhere when this node runs, whereas Block Execution will allow the execution to continue but will prevent any nodes connected to this one from running subsequently.
 
@@ -125,7 +125,7 @@ The Alert_On_Trigger toggle will further raise an exception when the node interr
 
 Run_After is an unused optional parameter made available only to ensure this node executes after the node it is connected to.
 
-## Wait (Delay Execution)
+## Wait_(Delay_Execution)
 
 ![Wait](https://github.com/user-attachments/assets/fdc9e47f-4fe8-4986-9040-b6c79012b6aa)
 
@@ -133,9 +133,9 @@ This node allows you to wait for a configurable length of time before resuming e
 
 You can specify the length of time to wait in seconds by changing the value of Delay. To wait for less than one second, simply specify fractional numbers, such as 0.001 to wait for one millisecond.
 
-This node's implementation of a delay is useful but very naive. It simply instructs the process to be suspended for however long you specify. For a more robust implementation that actually uses a timer and polls it periodically, while still allowing you to cancel out of the waiting period and even has a nifty little screensaver, look no further than the Jovimetrix's [JOV Delay] custom node.
+This node's implementation of a delay is useful but very naive. It simply instructs the process to be suspended for however long you specify. For a more robust implementation that actually uses a timer and polls it periodically, while still allowing you to cancel out of the waiting period and even has a nifty little screensaver, look no further than the [Jovimetrix's - JOV Delay](https://github.com/Amorano/Jovimetrix/wiki/Z.-REFERENCE#-delay) custom node.
 
-## Unload Models
+## Unload_Models
 
 ![Unload Models](https://github.com/user-attachments/assets/e7db07cb-2b63-4300-adc1-ad1e6e1f1334)
 
@@ -149,19 +149,13 @@ There are two models of operation depending on the value of ForceUnload. If Enab
 
 This node releases any memory currently used by ComfyUI and the underlying framework that is not expressly necessary. It does so by requesting garbage collection from several different sources, including ComfyUI itself, Torch and Python's Garbage Collector.
 
-Use this node to run workflows that are triggering Out of Memory errors due to RAM exhaustion. It may just be enough to let you run a workflow that would otherwise give you errors and not complete. If your issue stems from a lack of VRAM instead, try this node in conjunction with the [Unload Models] node, immediately after it.
+Use this node to run workflows that are triggering Out of Memory errors due to RAM exhaustion. It may just be enough to let you run a workflow that would otherwise give you errors and not complete. If your issue stems from a lack of VRAM instead, try this node in conjunction with the [Unload Models](#Unload_Models) node, immediately after it.
 
 The Input and Outputs of this node are a simple passthrough that will forward any data sent through this node, after garbage collection has completed.
 
 IF RAM cleaning is enabled, the node will additionally call WinMemoryCleaner.exe to flush memory from Windows and release unused pages from memory. In order for this functionality to work, WinMemoryCleaner.exe must be downloaded from its respective [Github Repository](https://github.com/IgorMundstein/WinMemoryCleaner) and placed within the root ComfyUI folder.
 
 If Mode is set to Run_Async, WinMemoryCleaner.exe will be executed and the workflow execution will continue automatically. This however requires ComfyUI (or rather Python specifically) to be running with Administrative privileges. Otherwise you can use the 'Wait until Completion' mode which does not require administrative privileges and will block execution for a few seconds and resume when the RAM has been thoroughly cleaned and released.
-
-## Fallback Image Previewer
-
-![Fallback Image Previewer](https://github.com/user-attachments/assets/0895b59d-d855-472c-ba18-257670f8704b)
-
-Allows you to preview an image even when the input is invalid or missing. If the input image is missing a black empty image of dimensions defined by Fallback_Width and Fallback_Height will be generated. If either parameter is set to 0 then no placeholder image will be generated.
 
 ## Data Monitor
 
@@ -241,9 +235,9 @@ You may optionally point Save_Output_To to a file to save the output of this nod
 
 ![StringList Operations](https://github.com/user-attachments/assets/637407c3-c9a5-41d6-9be2-c9de08ba9581) ![StringList Operations Expanded](https://github.com/user-attachments/assets/b8afba17-accc-44a0-abe2-e6dccc1f343d)
 
-This node allows you to perform many different types of String and List manipulations based on the selected Operation and the values of its Input and Auxiliary Inputs. You can chain multiples of this node to perform very complex operations or even process data condtionally with the help of [If Selector] and [Universal Switch] nodes.
+This node allows you to perform many different types of String and List manipulations based on the selected Operation and the values of its Input and Auxiliary Inputs. You can chain multiples of this node to perform very complex operations or even process data condtionally with the help of [If Selector](#IF_Condition_Selector) and [Universal Switch](#Universal_Switch) nodes.
 
-For most operations, the Result output will specifiy either its success or return any relevant indexes. Whereas Output will remain unchanged or will be modified to suit the operation. If Start_From_End is chosen, this will begin the operation from the end of the string instead of the beginning or from the last element of a list rather than the first. For operations that are typically case sensitive, you can force them to ignore case sensitivity by enabling Case_Insensitive.
+For most operations, the Result output will specify either its success or return any relevant indexes. Whereas Output will remain unchanged or will be modified to suit the operation. If Start_From_End is chosen, this will begin the operation from the end of the string instead of the beginning or from the last element of a list rather than the first. For operations that are typically case sensitive, you can force them to ignore case sensitivity by enabling Case_Insensitive.
 
 For most operations, auxiliary values will be required. These may be supplied either through the Aux1 to Aux3 slots which accept arguments of any type, or through the built-in Param1 to Param3 string inputs. The latter will be prioritized for convenience if they are not left empty. For more advanced operations that require parameters that are not strings, please use the Aux Input slots directly.
  
@@ -351,11 +345,29 @@ The following operations are available, with their respective required and optio
 
 ⸨ Input:String/List = Expression to evaluate. ⸩
 
+## Image Resolution Adjust
+
+![Image Resolution Adjust](https://github.com/user-attachments/assets/5146d228-3e44-44e2-9cfb-f0e78d84efc1)
+
+This node receives a given image size Source_Width and Source_Height and performs calculations to automatically resize the image based either on a given Scaling_Factor or towards a specific Target_Width and Target_Height.
+
+If the Scaling Factor is used the image's aspect ratio will be adjusted directly. If the value is > 1, the image's width will be multiplied by the Scaling_Factor. If the value is < 1 the image's height will be changed instead.
+
+If either Target_Width and Target_Height (but not both) are specified, the image final size will be adjusted to be rescaled to the target, while still attempting to maintain the closest possible approximation to the original Aspect Ratio. The aggressiveness of this approximation is determined by the value of Tolerance, which will make sure the final sizes are always multiples of Tolerance. If Both are specified (such that they are the same to each other or identical to the Source values), the Adjusted Width and Height will be returned immediately, as no further calculation is required.
+
+For the most part the default values work well, and you should specify either a Target_Width or Target_Height to obtain the desired effect, although Scaling_Factor can also be useful in certain situations. 
+
+## Fallback Image Previewer
+
+![Fallback Image Previewer](https://github.com/user-attachments/assets/0895b59d-d855-472c-ba18-257670f8704b)
+
+Allows you to preview an image even when the input is invalid or missing. If the input image is missing a black empty image of dimensions defined by Fallback_Width and Fallback_Height will be generated. If either parameter is set to 0 then no placeholder image will be generated.
+
 ## NOT (Invert Condition)
 
 This node is a simple NOT gate that will invert any conditions that go through it (i.e. conditions evaluating to True will become False and vice versa).
 
-If Mode is set to Logical, instead of dooing a Boolean NOT operation a BINARY not will be executed on the value instead. This is meant to be used for numeric values rather than booleans. For more information on how this works, consult the Wikipedia page on [Two's Complement](https://en.wikipedia.org/wiki/Two%27s_complement).
+If Mode is set to Logical, instead of performing a Boolean NOT operation a BINARY not will be executed on the value instead. This is meant to be used for numeric values rather than booleans. For more information on how this works, consult the Wikipedia page on [Two's Complement](https://en.wikipedia.org/wiki/Two%27s_complement).
 
 ## Null Input
 
@@ -384,18 +396,6 @@ We recommend keeping this node minified, like this:
 ![Simple Toggle](https://github.com/user-attachments/assets/668f0a9d-7ee5-4b65-ac22-8ca03f87d1ed)
 
 This is a simple Toggle node that allows you to quickly emit True or False values as inputs for other nodes. If not regularly changing the output, we recommend keeping the node minified: ![Simple Toggle Minified](https://github.com/user-attachments/assets/2ed67d10-5fb0-43a1-9995-4ce32bd80b8b)
-
-## Image Resolution Adjust
-
-![Image Resolution Adjust](https://github.com/user-attachments/assets/5146d228-3e44-44e2-9cfb-f0e78d84efc1)
-
-This node receives a given image size Source_Width and Source_Height and performs calculations to automatically resize the image based either on a given Scaling_Factor or towards a specific Target_Width and Target_Height.
-
-If the Scaling Factor is used the image's aspect ratio will be adjusted directly. If the value is > 1, the image's width will be multiplied by the Scaling_Factor. If the value is < 1 the image's height will be changed instead.
-
-If either Target_Width and Target_Height (but not both) are specified, the image final size will be adjusted to be rescaled to the target, while still attempting to maintain the closest possible approximation to the original Aspect Ratio. The aggressiveness of this approximation is determined by the value of Tolerance, which will make sure the final sizes are always multiples of Tolerance. If Both are specified (such that they are the same to each other or identical to the Source values), the Adjusted Width and Height will be returned immediately, as no further calculation is required.
-
-For the most part the default values work well, and you should specify either a Target_Width or Target_Height to obtain the desired effect, although Scaling_Factor can also be useful in certain situations. 
 
 ## Read Text File
 
