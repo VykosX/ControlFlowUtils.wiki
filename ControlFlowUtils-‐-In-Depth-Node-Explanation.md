@@ -8,7 +8,7 @@
 
 Begins a Cycle, a kind of Loop that gets iterated each time a prompt is executed. You can use Cycles to send information forwards into subsequent prompts, allowing for workflows that process data in an iterative manner.
 
-Connect the CYCLE Output of this node to a [Cycle Continue](#Cycle Continue)'s CYCLE Input to begin the loop.
+Connect the CYCLE Output of this node to a [Cycle Continue](#<Cycle Continue>)'s CYCLE Input to begin the loop.
 
 The first iteration of the loop is called a 'DRY RUN' and Data, Aux_Data and Index will all be set to None. Additionally the "Reset?" output will
 return True so you can test this with an [IF Selector](#IF Selector) node to determine whether you are in the first execution of the loop. You can also trigger a manual reset to the fist 'DRY RUN' iteration by toggling the Manual_Reset Input. Use the 'DRY RUN' to reset any variables or the state of your
