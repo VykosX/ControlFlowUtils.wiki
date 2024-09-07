@@ -60,7 +60,7 @@ Allows you to test for a condition and change the flow of execution on your prom
 
 A and B are the parameters that will be tested against each other and Condition specifies what kind of comparison will be made between them.  If NOT is enabled then the condition will be reversed after evaluation.
 
-If Require_Inputs is enabled, then you must specify the TRUE_IN and FALSE_IN inputs as their values will be forwarded to the Output based on the results of the evaluation i.e. TRUE_IN will be forwarded if the condition evaluates to TRUE and FALSE_IN will be forwarded if the condition evaluates to FALSE. If Require_Inputs is disabled then TRUE_IN and FALSE_IN can be omitted and the raw boolean values True and False will be returned based on the result of the comparison.
+If Require_Inputs is enabled, then you must specify the TRUE_IN and FALSE_IN inputs as their values will be forwarded to the Output based on the results of the evaluation i.e. TRUE_IN will be forwarded if the condition evaluates to TRUE and FALSE_IN will be forwarded if the condition evaluates to FALSE. If Require_Inputs is disabled then TRUE_IN and FALSE_IN can be omitted and the raw Boolean values True and False will be returned based on the result of the comparison.
 
 If Condition is set to CUSTOM, you may further specify a custom expression which will be evaluated. Within this expression you may use the variables A and B to refer to those respective inputs as well as any named global variables from [Memory Storage](#Memory_Storage) nodes. Most valid Python expressions, types and built-in functions are supported in the custom expression. For a full list of supported operations please consult the file _'Helper.py'_ included in this node pack.
 
@@ -71,7 +71,7 @@ If Condition is set to CUSTOM, you may further specify a custom expression which
 
 Allows you to pick a specific Input or Output to control the flow of execution and transmit data variably based on your selections.
 
-Selection_In determines what Input slot will be transmited and Selection_Out specifies what slot that data will be output to. All other Outputs from this
+Selection_In determines what Input slot will be transmitted and Selection_Out specifies what slot that data will be output to. All other Outputs from this
 node that are not used will return None. This node supports Lazy evaluation. Only the Inputs that are required based on the selections will be executed.
 
 Depending on the mode this node is set to, different actions will occur:
@@ -305,7 +305,7 @@ The following operations are available, with their respective required and optio
 
 ⸨ Input:List = List to choose an element at random from. [Aux1:Boolean] = Whether to pop the item from the list or simply return it. ⸩
 
-• REPLACE: Replaces any ocurrences of a given substring within an Input List or String. For Lists, each element will be evaluated separately. Result will be True if the operation succeed, False otherwise. Output will be in the same form as Input, after the replacements have been made.
+• REPLACE: Replaces any occurrences of a given substring within an Input List or String. For Lists, each element will be evaluated separately. Result will be True if the operation succeed, False otherwise. Output will be in the same form as Input, after the replacements have been made.
 
 ⸨ Input:String/List = Expression to evaluate. Aux1:String = Substring to search for. Aux2:String = Expression to replace the substring with. [Aux3] = Maximum number of replacements for each element. ⸩
 
@@ -367,7 +367,7 @@ Allows you to preview an image even when the input is invalid or missing. If the
 
 This node is a simple NOT gate that will invert any conditions that go through it (i.e. conditions evaluating to True will become False and vice versa).
 
-If Mode is set to Logical, instead of performing a Boolean NOT operation a BINARY not will be executed on the value instead. This is meant to be used for numeric values rather than booleans. For more information on how this works, consult the Wikipedia page on [Two's Complement](https://en.wikipedia.org/wiki/Two%27s_complement).
+If Mode is set to Logical, instead of performing a Boolean NOT operation a BINARY not will be executed on the value instead. This is meant to be used for numeric values rather than Booleans. For more information on how this works, consult the Wikipedia page on [Two's Complement](https://en.wikipedia.org/wiki/Two%27s_complement).
 
 ## Null Input
 
