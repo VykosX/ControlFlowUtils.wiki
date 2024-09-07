@@ -95,7 +95,7 @@ the Input chosen by Selection_In will be sent to ALL Outputs simultaneously. A S
     - With Validate_Typing enabled, the Outputs will automatically match the type of their respective Inputs.
     - In the future this node's inputs and outputs will be made to be dynamic, so that if all 6 of them are exhausted, more input/output pairs will be added to the node automatically.
 
-## Memory Storage
+## Memory_Storage
 
 This node allows you to set and cache values across multiple executions of your workflow so that you can have persistent data to be manipulated on demand.
 
@@ -198,7 +198,7 @@ The Data Monitor node further supports Dynamic Variable Notation which will repl
 
 • %PREV%: Replaces the placeholder %PREV% with the value of the Last Output emitted by this node (Not Case Sensitive).
 
-• %VAR_NAME%: Replaces the placeholder %VAR_NAME% with the value of the Memory Storage associated with that name, e.g. %FileName% (All Memory Storage 
+• %VAR_NAME%: Replaces the placeholder %VAR_NAME% with the value of the [Memory Storage](#Memory_Storage) associated with that name, e.g. %FileName% (All Memory Storage 
 variables are Case Sensitive).
 
 • %CLEAR%: Completely clears the text and the previous saved value, and returns an empty string (Not Case Sensitive).
