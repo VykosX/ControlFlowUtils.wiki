@@ -366,6 +366,7 @@ This node allows you to forward a Null Input (None type) to other nodes, which c
 In the future, the inputs of this node will be made dynamic so only one node is needed for multiple connections.
 
 We recommend keeping this node minified, like this:
+
 ![Null Input Minified](https://github.com/user-attachments/assets/0155ecaa-2323-4fd9-a8fa-9a81d42027eb)
 
 ## Null Output
@@ -375,6 +376,7 @@ We recommend keeping this node minified, like this:
 This node allows you to forward a Null Output (None type) to other nodes, which can sometimes be useful to disregard certain options or to form a connection to a node where an input is mandatory but not actually useful, or simply to be able to compare directly against a None type.
 
 We recommend keeping this node minified, like this:
+
 ![Null Output Minified](https://github.com/user-attachments/assets/973e8888-1c60-40f3-af5f-af5b583f7726)
 
 ## Simple Toggle
