@@ -145,7 +145,7 @@ If you are having VRAM issues or your workflow utilizes multiple models that do 
 
 There are two models of operation depending on the value of ForceUnload. If Enabled, all models will be unloaded immediately, which may cause issues with the workflow if any pending nodes still require access to the model. If Disabled, Model Unloading will be requested instead and ComfyUI will handle unloading it at its earliest convenience. This is analogous to clicking the Unload Model button directly in ComfyUI itself.
 
-## Garbage Collector
+## Garbage_Collector
 
 This node releases any memory currently used by ComfyUI and the underlying framework that is not expressly necessary. It does so by requesting garbage collection from several different sources, including ComfyUI itself, Torch and Python's Garbage Collector.
 
@@ -157,7 +157,7 @@ IF RAM cleaning is enabled, the node will additionally call WinMemoryCleaner.exe
 
 If Mode is set to Run_Async, WinMemoryCleaner.exe will be executed and the workflow execution will continue automatically. This however requires ComfyUI (or rather Python specifically) to be running with Administrative privileges. Otherwise you can use the 'Wait until Completion' mode which does not require administrative privileges and will block execution for a few seconds and resume when the RAM has been thoroughly cleaned and released.
 
-## Data Monitor
+## Data_Monitor
 
 ![Data Monitor](https://github.com/user-attachments/assets/a90f93d3-eb49-40bd-ad02-06f8c2e3d5b7) ![Data Monitor Expanded](https://github.com/user-attachments/assets/5e863517-e675-4b77-b95d-bde11334cba7)
 
@@ -213,7 +213,7 @@ variables are Case Sensitive).
 
 • __AUX__DISPLAY__SUFFIX__=>: If this string is found inside the Auxiliary parameter, any text following this tag in the Auxiliary parameter will be appended to the final output of the processing, effectively allowing Aux to be used to display additional information in conjunction with Passthrough.
 
-## Folder Search
+## Folder_Search
 
 ![Folder Search](https://github.com/user-attachments/assets/62abfe29-4151-42e6-8c18-6fb724d3b71d)
 
@@ -231,7 +231,7 @@ If Return_Full_Path is set to True, found files will be returned with their full
 
 You may optionally point Save_Output_To to a file to save the output of this node to a log file of your choice, which you could then process separately.
 
-## String Operation
+## String_List_Operations
 
 ![StringList Operations](https://github.com/user-attachments/assets/637407c3-c9a5-41d6-9be2-c9de08ba9581) ![StringList Operations Expanded](https://github.com/user-attachments/assets/b8afba17-accc-44a0-abe2-e6dccc1f343d)
 
@@ -357,19 +357,19 @@ If either Target_Width and Target_Height (but not both) are specified, the image
 
 For the most part the default values work well, and you should specify either a Target_Width or Target_Height to obtain the desired effect, although Scaling_Factor can also be useful in certain situations. 
 
-## Fallback Image Previewer
+## Fallback_Image_Previewer
 
 ![Fallback Image Previewer](https://github.com/user-attachments/assets/0895b59d-d855-472c-ba18-257670f8704b)
 
 Allows you to preview an image even when the input is invalid or missing. If the input image is missing a black empty image of dimensions defined by Fallback_Width and Fallback_Height will be generated. If either parameter is set to 0 then no placeholder image will be generated.
 
-## NOT (Invert Condition)
+## NOT_(Invert_Condition)
 
 This node is a simple NOT gate that will invert any conditions that go through it (i.e. conditions evaluating to True will become False and vice versa).
 
 If Mode is set to Logical, instead of performing a Boolean NOT operation a BINARY not will be executed on the value instead. This is meant to be used for numeric values rather than Booleans. For more information on how this works, consult the Wikipedia page on [Two's Complement](https://en.wikipedia.org/wiki/Two%27s_complement).
 
-## Null Input
+## Null_Input
 
 ![Null Input](https://github.com/user-attachments/assets/99da0f21-39f0-4472-85f8-fe8d9f6f7c4e)
 
@@ -381,7 +381,7 @@ We recommend keeping this node minified, like this:
 
 ![Null Input Minified](https://github.com/user-attachments/assets/0155ecaa-2323-4fd9-a8fa-9a81d42027eb)
 
-## Null Output
+## Null_Output
 
 ![Null Output](https://github.com/user-attachments/assets/dace95a4-2a12-4c0a-a95b-5bdaac52e29c)
 
@@ -391,13 +391,13 @@ We recommend keeping this node minified, like this:
 
 ![Null Output Minified](https://github.com/user-attachments/assets/973e8888-1c60-40f3-af5f-af5b583f7726)
 
-## Simple Toggle
+## Simple_Toggle
 
 ![Simple Toggle](https://github.com/user-attachments/assets/668f0a9d-7ee5-4b65-ac22-8ca03f87d1ed)
 
 This is a simple Toggle node that allows you to quickly emit True or False values as inputs for other nodes. If not regularly changing the output, we recommend keeping the node minified: ![Simple Toggle Minified](https://github.com/user-attachments/assets/2ed67d10-5fb0-43a1-9995-4ce32bd80b8b)
 
-## Read Text File
+## Read_Text_File
 
 ![Read Text File](https://github.com/user-attachments/assets/dbd2d1ab-0555-4ebd-89fd-429cbab9b7bb)
 
@@ -407,7 +407,7 @@ If a given Line number is specified, only that line will be returned. If Line is
 
 If On_EOF is set to Ignore, Line numbers larger than exist within the file will be silently ignored and the node will return an empty string. Otherwise an error will be raised to alert the user.
 
-## Save Text File
+## Save_Text_File
 
 ![Save Text File](https://github.com/user-attachments/assets/4141782c-f040-41cd-8e3b-c551633177cd)
 
@@ -419,7 +419,7 @@ Additionally, if the Mode is set to Append you may choose whether or not to add 
 
 To specify a dynamic Text, convert the Text widget of this node to an input.
 
-## Model Selector
+## Model_Selector
 
 ![Model Selector](https://github.com/user-attachments/assets/cd20ec99-18fe-4529-9a66-9b096416d26e)
 
@@ -429,7 +429,7 @@ You can select a single checkpoint model, ready to be forwarded into the Loader 
 
 In the future you will also be able to retrieve a list of all the available results as a multiline string for further processing. Further functionalities are also planned for this node, as well as the LoRA and VAE Selector nodes.
 
-## Lora Selector
+## Lora_Selector
 
 ![LoRA Selector](https://github.com/user-attachments/assets/3957afd7-e277-4d17-ac7f-1c5d32c00c78)
 
@@ -437,7 +437,7 @@ This node allows you to query a list of all the LoRA models available to ComfyUI
 
 You can retrieve a single LoRA, ready to be forwarded into the Loader node of your choice. Run_After is an unused optional parameter made available only to ensure this node executes after the node it is connected to.
 
-## VAE Selector
+## VAE_Selector
 
 This node allows you to query a list of all the VAEs available to ComfyUI.
 
