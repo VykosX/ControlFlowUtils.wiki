@@ -49,7 +49,24 @@ the CYCLE line and be cached to be retrieved upon the next loop iteration.
 The Index output specifies the current value of the loop counter after Step is applied. The Finished output returns True if the loop counter has reached
 or surpassed the value specified by End.
 
+## If (Condition Selector)
+
+![If Selector](https://github.com/user-attachments/assets/8f993b03-aa9e-41e6-89a5-b9d9d8e5d692) ![If Selector Expanded](https://github.com/user-attachments/assets/f5d64f84-726e-40fd-b0b1-91841eb9a8aa)
+
+Allows you to test for a condition and change the flow of execution on your prompt based on whether the condition evaluates to TRUE or FALSE.
+
+**This node supports Lazy evaluation.** Only the Inputs that are required based on the specified condition will be executed.
+
+A and B are the parameters that will be tested against each other and Condition specifies what kind of comparison will be made between them.  If NOT is enabled then the condition will be reversed after evaluation.
+
+If Require_Inputs is enabled, then you must specify the TRUE_IN and FALSE_IN inputs as their values will be forwarded to the Output based on the results of the evaluation i.e. TRUE_IN will be forwarded if the condition evaluates to TRUE and FALSE_IN will be forwarded if the condition evaluates to FALSE. If Require_Inputs is disabled then TRUE_IN and FALSE_IN can be omitted and the raw boolean values True and False will be returned based on the result of the comparison.
+
+If Condition is set to CUSTOM, you may further specify a custom expression which will be evaluated. Within this expression you may use the variables A and B to refer to those respective inputs as well as any named global variables from [Memory Storage] nodes. Most valid Python expressions, types and built-in functions are supported in the custom expression. For a full list of supported operations please consult the file _'Helper.py'_ included in this node pack.
+
 ## UniversalSwitch
+
+![Universal Switch](https://github.com/user-attachments/assets/8cce05a1-4c48-423f-85c9-67c49416963a) 
+![Universal Switch Expanded](https://github.com/user-attachments/assets/23f21a6a-90e1-4d77-ae9a-0459f79be79d)
 
 Allows you to pick a specific Input or Output to control the flow of execution and transmit data variably based on your selections.
 
