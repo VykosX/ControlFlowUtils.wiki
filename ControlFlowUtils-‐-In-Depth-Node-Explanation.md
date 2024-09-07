@@ -125,7 +125,7 @@ The Alert_On_Trigger toggle will further raise an exception when the node interr
 
 Run_After is an unused optional parameter made available only to ensure this node executes after the node it is connected to.
 
-## Wait_(Delay_Execution)
+## Wait_Delay_Execution
 
 ![Wait](https://github.com/user-attachments/assets/fdc9e47f-4fe8-4986-9040-b6c79012b6aa)
 
