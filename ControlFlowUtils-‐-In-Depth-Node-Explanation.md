@@ -1,5 +1,5 @@
 **The following should comprise an in-depth explanation of all the nodes currently available in the VykosX-ControlFlowUtils custom node pack for ComfyUI.**
-- Last Edited: 2024-09-07 (VykosX)
+- Last Edited: 2024-09-08 (VykosX)
 ---
 
 ## Cycle
@@ -161,14 +161,14 @@ If Mode is set to Run_Async, WinMemoryCleaner.exe will be executed and the workf
 
 ![Data Monitor](https://github.com/user-attachments/assets/a90f93d3-eb49-40bd-ad02-06f8c2e3d5b7) ![Data Monitor Expanded](https://github.com/user-attachments/assets/5e863517-e675-4b77-b95d-bde11334cba7)
 
-This is a multipurpose node that allows you to visualize, generate and manipulate Data from and to any other nodes.
+This is a Multipurpose Node that allows you to visualize, generate and manipulate Data from and to any other nodes.
 
 If the Passthrough Input is set, this node's text will be updated to a visual representation of the Data coming through the Input, converted to a string.
 The Output node will forward Passthrough following any modifications specified by Output_Type. 
 
 If Passthrough is missing, the text manually entered into the node will be processed and converted to Output_Type. If conversion is not possible an error will be raised.
 
-You can use the Aux Input to further forward Data to be processed by this node, typically in conjunction with the FORMULA Output_Type.
+You can use the Aux Inputs to further forward Data to be processed by this node, typically in conjunction with the FORMULA Output_Type and the %aux%,%aux2%,%aux3%,%aux4% and %aux5% variable replacements.
 
 Output_Type can have any of the following values:
 
@@ -190,16 +190,15 @@ Output_Type can have any of the following values:
 
 • JSON: The Passthrough/Text will be loaded as a JSON dictionary. It must be valid JSON or the function will fail.
 
-• FORMULA: The Passthrough/Text will be evaluated as Python expression, with full support for most common operators, data types and built-in functions. Internally this is implemented through a restricted subset of the Python language to prevent arbitrary code execution. You can see the full list of support operations and functions and even add custom entries through the the included _'Helpers.py'_ file. This output mode allows you to perform complex mathematical and logical operations, including conditionals, loops, lambda functions, list comprehensions, return fully defined arbitrary data types and much, much more.
+• FORMULA: The Passthrough/Text will be evaluated as Python expression, with full support for most common operators, data types and built-in functions. Internally this is implemented through a restricted subset of the Python language to prevent arbitrary code execution. You can see the full list of support operations and functions in the included 'Helpers.py' file. This output mode allows you to perform complex mathematical and logical operations, including conditionals, loops, lambda functions, list comprehensions, return fully defined arbitrary data types and much, much more.
 
-The Data Monitor node further supports Dynamic Variable Notation which will replace specified text entries for the following variables:
+This node further supports Dynamic Variable Notation which will replace the entries for the following variables:
 
-• %AUX%: Replaces the placeholder %AUX% with the value of the Aux Input (Not Case Sensitive).
+• %AUX%,%AUX2-5%: Replaces the placeholder %AUX%, %AUX2%,%AUX3%,%AUX4% and %AUX5% with the values of the respective Aux Inputs (Not Case Sensitive).
 
 • %PREV%: Replaces the placeholder %PREV% with the value of the Last Output emitted by this node (Not Case Sensitive).
 
-• %VAR_NAME%: Replaces the placeholder %VAR_NAME% with the value of the [Memory Storage](#Memory_Storage) associated with that name, e.g. %FileName% (All Memory Storage 
-variables are Case Sensitive).
+• %VAR_NAME%: Replaces the placeholder %VAR_NAME% with the value of the Memory Storage associated with that name, e.g. %FileName% (All Memory Storage variables are Case Sensitive).
 
 • %CLEAR%: Completely clears the text and the previous saved value, and returns an empty string (Not Case Sensitive).
 
