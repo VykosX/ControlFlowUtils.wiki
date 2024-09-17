@@ -389,6 +389,8 @@ For the most part the default values work well, and you should specify either a 
 
 Allows you to preview an image even when the input is invalid or missing. If the input image is missing a black empty image of dimensions defined by Fallback_Width and Fallback_Height will be generated. If either parameter is set to 0 then no placeholder image will be generated.
 
+If the Save_Image toggle is enabled (and there are Input images present) the image will be saved to ComfyUI's output folder, otherwise it will only be displayed. 
+
 ## Fallback_Any_Batch
 
 ![Fallback Any Batch](https://github.com/user-attachments/assets/8fef5632-7e20-4719-a838-1ae3dd91e21e)
