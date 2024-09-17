@@ -474,6 +474,8 @@ You can retrieve a single LoRA, ready to be forwarded into the Loader node of yo
 
 ## VAE_Selector
 
+![VAE Selector](https://github.com/user-attachments/assets/a95f9358-773e-4581-a870-9f0ec0a9f933)
+
 This node allows you to query a list of all the VAEs available to ComfyUI.
 
 You can retrieve a single VAE, ready to be forwarded into the Loader node of your choice. Run_After is an unused optional parameter made available only to ensure this node executes after the node it is connected to.
