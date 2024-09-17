@@ -385,7 +385,7 @@ For the most part the default values work well, and you should specify either a 
 
 ## Fallback_Image_Previewer
 
-![Fallback Image Previewer](https://github.com/user-attachments/assets/0895b59d-d855-472c-ba18-257670f8704b)
+![Fallback Image Preview](https://github.com/user-attachments/assets/678b35f9-8c3c-4af3-a062-7b53563f5c2f)
 
 Allows you to preview an image even when the input is invalid or missing. If the input image is missing a black empty image of dimensions defined by Fallback_Width and Fallback_Height will be generated. If either parameter is set to 0 then no placeholder image will be generated.
 
