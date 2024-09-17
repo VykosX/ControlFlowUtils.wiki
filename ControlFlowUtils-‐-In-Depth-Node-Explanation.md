@@ -400,7 +400,10 @@ This node allows you to easily create batches from any type of Data. This is inv
 Supported Data types are Tensors (images, latents, models, etc), Lists, Tuples and Primitive data types (strings, integers, floats, etc).
 
 When batching images, the final output size will match the dimensions of the very first input image. We recommend creating batches of a single type per node, mixing and matching different types of data into the same batch may have unexpected behavior.
+
 ## NOT_(Invert_Condition)
+
+![NOT](https://github.com/user-attachments/assets/56a4229d-f0ea-45a8-a408-6b19fc8853d9)
 
 This node is a simple NOT gate that will invert any conditions that go through it (i.e. conditions evaluating to True will become False and vice versa).
 
