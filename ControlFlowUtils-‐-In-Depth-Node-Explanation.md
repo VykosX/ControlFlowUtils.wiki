@@ -1,6 +1,30 @@
 **The following should comprise an in-depth explanation of all the nodes currently available in the VykosX-ControlFlowUtils custom node pack for ComfyUI.**
-- Last Edited: 2024-09-08 (VykosX)
+- Last Edited: 2024-09-17 (VykosX)
 ---
+
+## Loop_Open
+
+![Loop Open](https://github.com/user-attachments/assets/34c5b28a-2856-4427-b0d9-4be81b9397e0)
+
+Loops allow you to automate entire sections of your workflow by repeating the nodes connected to the Loop a specific number of times or until a specific condition no longer applies.
+
+To use this node, you must link the Loop Output of the [Loop Open] node to the Loop Input of a [Loop Close] node. If you want to iterate a predefined amount of times (such as when using a For Loop) then set your Start, Step and End parameters accordingly. If you would like the Loop to behave as a While Loop instead, then you may set a Condition which must evaluate to True in order for the loop to execute, and it will continue executing indefinitely until the condition no longer evaluates to True. In order to use the Loop as a pure While Loop, you should set Step to 0. You can also have a combined Loop of both For and While types by having both a Condition and a Step set such that the Loop will continue to execute until the Codition is no longer true OR it fully iterates from Start to End, whichever happens first.
+
+You can set the Data and Aux Data Inputs to any Data you wish to iterate on for each execution of the Loop. The data will be preserved so long as you link the Outputs from [Loop Open] node to the relevant Inputs of the [Loop Close] nodes. The LOOP Input is a dictionary containing information about the Loop. It may be intercepted and accessed via [Data Monitor] nodes to extract information about the current Loop, such as the Index, Start, Step, End, Finished status, Condition, and other useful information.
+
+You can use the Index_Override Input to manually force the loop to skip to a specific index prematurely. If Condition does not evaluate to True for the [Loop Open] node, Execution will be blocked and any nodes following [Loop Open] will not execute.
+
+This node uses the new Execution Inversion mechanics and requires an updated version of ComfyUI. It works by dynamically cloning all the nodes that are connected as children of the [Loop Open] and [Loop Close] nodes, while forwarding the data to the copies on each iteration. This is still a bit of proof of concept, so issues may occur. Please report any bugs on the [Issues](https://github.com/VykosX/ControlFlowUtils/issues) page!
+
+## Loop_Close
+
+![Loop Close](https://github.com/user-attachments/assets/368442b5-5940-4f3a-bd28-0ca7691005ca)
+
+To use this node, you must link the Loop Output of the [Loop Open] node to the Loop Input of a [Loop Close] node. If you wish to iterate a predefined amount of times (such as when using a For Loop) then set your Start, Step and End parameters accordingly. If you would like the Loop to behave as a While Loop instead, then you may set a Condition which must evaluate to True in order for the loop to execute, and it will continue executing indefinitely until the condition no longer evaluates to True. In order to use the Loop as a pure While Loop, you should set Step to 0. You can also have a combined Loop of both For and While types by having both a Condition and a Step set such that the Loop will continue to execute until the Codition is no longer true OR it fully iterates from Start to End, whichever happens first.
+
+You can set the Data and Aux Data Inputs to any Data you wish to iterate on for each execution of the Loop. The data will be preserved so long as you link the Outputs from [Loop Open] node to the relevant Inputs of the [Loop Close] nodes. The LOOP Input is a dictionary containing information about the Loop. It may be intercepted and accessed via [Data Monitor] nodes to extract information about the current Loop, such as the Index, Start, Step, End, Finished status, Condition, and other useful information.
+
+Once the Loop is done executing, the FINISHED? Output will return True. If Condition does not evaluate to True for the [Loop Close] node, the loop will terminate and no further iterations will be processed. The final values of any data that has been processed by the Loop can be accessed via the Data and Aux Data Outputs of this node, provided they have been passed to the relevant Inputs.
 
 ## Cycle
 
@@ -10,9 +34,8 @@ Begins a Cycle, a kind of Loop that gets iterated each time a prompt is executed
 
 Connect the CYCLE Output of this node to a [Cycle Continue](#Cycle_Continue)'s CYCLE Input to begin the loop.
 
-The first iteration of the loop is called a 'DRY RUN' and Data, Aux_Data and Index will all be set to None. Additionally the "Reset?" output will
-return True so you can test this with an [IF Selector](#IF_Condition_Selector) node to determine whether you are in the first execution of the loop. You can also trigger a manual reset to the fist 'DRY RUN' iteration by toggling the Manual_Reset Input. Use the 'DRY RUN' to reset any variables or the state of your
-workflow whenever a fresh Cycle has started.
+The first iteration of the loop is called a 'DRY RUN', Index, Data and all Aux_Data Inputs will be set to None. Additionally the "Reset?" output will
+return True so you can test this with an [IF Selector](#IF_Condition_Selector) node to determine whether you are in the first execution of the loop. You can also trigger a manual reset to the fist 'DRY RUN' iteration by toggling the Manual_Reset Input. Use the 'DRY RUN' to reset any variables or the state of your workflow whenever a fresh Cycle has started.
 
 Set your Start, End and Step parameters to the values you would like to iterate from, to and by, respectively. If you'd like the loop to return
 automatically to the original Start value, enable the Auto_Reset Input, otherwise the cycle will continue to apply Step to Index on each iteration.
@@ -23,7 +46,7 @@ Here is what a minimum Cycle looks like. Replace the Null Output with any data o
 
 ## Cycle_Continue
 
-![Cycle Continue](https://github.com/user-attachments/assets/6b9e8c4a-7f83-4e15-a785-d758ef37fa31)
+![Cycle Continue](https://github.com/user-attachments/assets/7d3310da-1237-4073-ae0b-b39eff121540)
 
 Continues a Cycle, a kind of Loop that gets iterated each time a prompt is executed. You can use Cycles to send information forwards into subsequent
 prompts, allowing for workflows that process data in an iterative manner.
@@ -38,7 +61,7 @@ Execution can then be interrupted via the [Halt Execution](#Halt_Execution) node
 
 ## Cycle_End
 
-![Cycle End](https://github.com/user-attachments/assets/ee961a96-8080-42c0-a04a-668ee703dc17)
+![Cycle End](https://github.com/user-attachments/assets/1f9af804-e9f9-4519-b629-78650581ca92)
 
 Ends a Cycle, a kind of Loop that gets iterated each time a prompt is executed. You can use Cycles to send information forwards into subsequent
 prompts, allowing for workflows that process data in an iterative manner.
@@ -48,7 +71,6 @@ the CYCLE line and be cached to be retrieved upon the next loop iteration.
 
 The Index output specifies the current value of the loop counter after Step is applied. The Finished output returns True if the loop counter has reached
 or surpassed the value specified by End.
-
 
 ## If_(Condition_Selector)
 
@@ -158,8 +180,7 @@ IF RAM cleaning is enabled, the node will additionally call WinMemoryCleaner.exe
 If Mode is set to Run_Async, WinMemoryCleaner.exe will be executed and the workflow execution will continue automatically. This however requires ComfyUI (or rather Python specifically) to be running with Administrative privileges. Otherwise you can use the 'Wait until Completion' mode which does not require administrative privileges and will block execution for a few seconds and resume when the RAM has been thoroughly cleaned and released.
 
 ## Data_Monitor
-
-![Data Monitor](https://github.com/user-attachments/assets/a90f93d3-eb49-40bd-ad02-06f8c2e3d5b7) ![Data Monitor Expanded](https://github.com/user-attachments/assets/5e863517-e675-4b77-b95d-bde11334cba7)
+![Data Monitor](https://github.com/user-attachments/assets/41c7c28c-006a-4dd0-a26f-e14b46093698) ![Data Monitor Expanded](https://github.com/user-attachments/assets/c048c7b5-a9b4-4eb1-9dc9-581c37ea21bf)
 
 This is a Multipurpose Node that allows you to visualize, generate and manipulate Data from and to any other nodes.
 
@@ -364,6 +385,15 @@ For the most part the default values work well, and you should specify either a 
 
 Allows you to preview an image even when the input is invalid or missing. If the input image is missing a black empty image of dimensions defined by Fallback_Width and Fallback_Height will be generated. If either parameter is set to 0 then no placeholder image will be generated.
 
+## Fallback_Any_Batch
+
+![Fallback Any Batch](https://github.com/user-attachments/assets/8fef5632-7e20-4719-a838-1ae3dd91e21e)
+
+This node allows you to easily create batches from any type of Data. This is invaluable when working with Loops as often you will have different amounts of image generations or data to process depending on the iteration. This node silently ignores any missing inputs allowing you to be conditional with your batches.
+
+Supported Data types are Tensors (images, latents, models, etc), Lists, Tuples and Primitive data types (strings, integers, floats, etc).
+
+When batching images, the final output size will match the dimensions of the very first input image. We recommend creating batches of a single type per node, mixing and matching different types of data into the same batch may have unexpected behavior.
 ## NOT_(Invert_Condition)
 
 This node is a simple NOT gate that will invert any conditions that go through it (i.e. conditions evaluating to True will become False and vice versa).
@@ -372,7 +402,7 @@ If Mode is set to Logical, instead of performing a Boolean NOT operation a BINAR
 
 ## Null_Input
 
-![Null Input](https://github.com/user-attachments/assets/99da0f21-39f0-4472-85f8-fe8d9f6f7c4e)
+![Null Input](https://github.com/user-attachments/assets/4a48687c-c002-4a1e-aebb-a2c11173d9a7)
 
 This node allows you to forward a Null Input (None type) to other nodes, which can sometimes be useful to disregard certain options or to form a connection to a node where you don't actually care about the output.
 
