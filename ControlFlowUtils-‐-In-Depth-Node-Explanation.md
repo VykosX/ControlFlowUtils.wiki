@@ -119,6 +119,8 @@ the Input chosen by Selection_In will be sent to ALL Outputs simultaneously. A S
 
 ## Memory_Storage
 
+![Memory Storage](https://github.com/user-attachments/assets/560c0b7e-4d00-4713-bddd-3bef3e9d2023)
+
 This node allows you to set and cache values across multiple executions of your workflow so that you can have persistent data to be manipulated on demand.
 
 To use this node, you must give your variable a UNIQUE and CASE SENSITIVE name by which your data will be referred to elsewhere. This Data may then be accessed in any other nodes from this pack that support the FORMULA output such as the [Data Monitor](#Data_Monitor) and inside Custom Expressions of the [IF Selector](#IF_Condition_Selector) node. Refer to the documentation of those nodes to learn how to access Memory Storages within them.
