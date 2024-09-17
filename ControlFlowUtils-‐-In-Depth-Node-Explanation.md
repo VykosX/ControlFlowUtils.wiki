@@ -171,6 +171,8 @@ There are two models of operation depending on the value of ForceUnload. If Enab
 
 ## Garbage_Collector
 
+![Garbage Collector](https://github.com/user-attachments/assets/f4c66f95-b3f2-4ddc-9919-bd9a62163f3f)
+
 This node releases any memory currently used by ComfyUI and the underlying framework that is not expressly necessary. It does so by requesting garbage collection from several different sources, including ComfyUI itself, Torch and Python's Garbage Collector.
 
 Use this node to run workflows that are triggering Out of Memory errors due to RAM exhaustion. It may just be enough to let you run a workflow that would otherwise give you errors and not complete. If your issue stems from a lack of VRAM instead, try this node in conjunction with the [Unload Models](#Unload_Models) node, immediately after it.
